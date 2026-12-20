@@ -1,13 +1,13 @@
 class Link():
-    def __init__(self):
-        self.__Previous=None
-        self.__Next=None
+    def __init__(self, previous_=None, next_ = None):
+        self.__Previous=previous_
+        self.__Next=next_
         self.__Value=None
         self.__ID=None
     def Next(self):
         return self.__Next
         
-    def Previous(self)
+    def Previous(self):
         return self.__Previous
         
     def NextSet(self, link_):
@@ -35,11 +35,8 @@ class Link():
         
 testLink = Link()
 testLink.IDSet(1)
-testNextLink = Link()
-testLink.NextSet(testNextLink)
-testNextLink.PreviusSet(testLink)
-testNextLink.IDSet()
+testLink.NextSet(Link(previous_=testLink))
+testLink.Next().IDSet()
 
 print(testLink.ID())
-print(testNextLink.ID())
 print(testLink.Next().ID())
